@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Transacci&oacute;n - Mis Finanzas</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+  <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="nav">
+      <strong>Mis Finanzas</strong>
+      <a id="lnkPanel" th:href="@{/dashboard}">Panel</a>
+      <a id="lnkTransacciones" th:href="@{/transacciones}">Transacciones</a>
+    </div>
+    <form th:action="@{/logout}" method="post">
+      <button type="submit" id="btnLogout" class="btn-small">Cerrar sesi&oacute;n</button>
+    </form>
+  </header>
+
+  <main class="wrap narrow">
+    <div class="head">
+      <h1 id="titulo" th:if="${transaccion.id == null}">Nueva transacci&oacute;n</h1>
+      <h1 id="titulo" th:unless="${transaccion.id == null}">Editar transacci&oacute;n</h1>
+    </div>
+
+    <form id="formTransaccion" class="form-card" method="post" novalidate
+          th:object="${transaccion}"
+          th:action="${transaccion.id == null} ? @{/transacciones} : @{/transacciones/{id}(id=${transaccion.id})}">
+
+      <div class="grid2">
+        <div class="group">
+          <label for="tipo">Tipo</label>
+          <select th:field="*{tipo}" th:classappend="${#fields.hasErrors('tipo')} ? 'invalid'">
+            <option value="">Selecciona...</option>
+            <option th:each="t : ${tipos}" th:value="${t.name()}" th:text="${t.etiqueta}">Tipo</option>
+          </select>
+          <div class="err" id="errTipo" th:if="${#fields.hasErrors('tipo')}" th:errors="*{tipo}">error</div>
+        </div>
+
+        <div class="group">
+          <label for="categoria">Categor&iacute;a</label>
+          <select th:field="*{categoria}" th:classappend="${#fields.hasErrors('categoria')} ? 'invalid'">
+            <option value="">Selecciona...</option>
+            <option th:each="c : ${categorias}" th:value="${c.name()}" th:text="${c.etiqueta + ' (' + c.grupo + ')'}">Categor&iacute;a</option>
+          </select>
+          <div class="err" id="errCategoria" th:if="${#fields.hasErrors('categoria')}" th:errors="*{categoria}">error</div>
+        </div>
+      </div>
+
+      <div class="grid2">
+        <div class="group">
+          <label for="monto">Monto</label>
+          <input type="number" step="0.01" placeholder="0.00" th:field="*{monto}" th:classappend="${#fields.hasErrors('monto')} ? 'invalid'">
+          <div class="err" id="errMonto" th:if="${#fields.hasErrors('monto')}" th:errors="*{monto}">error</div>
+        </div>
+
+        <div class="group">
+          <label for="fecha">Fecha</label>
+          <input type="date" th:field="*{fecha}" th:classappend="${#fields.hasErrors('fecha')} ? 'invalid'">
+          <div class="err" id="errFecha" th:if="${#fields.hasErrors('fecha')}" th:errors="*{fecha}">error</div>
+        </div>
+      </div>
+
+      <div class="group">
+        <label for="descripcion">Descripci&oacute;n</label>
+        <input type="text" placeholder="Ej: Compras del supermercado" th:field="*{descripcion}" th:classappend="${#fields.hasErrors('descripcion')} ? 'invalid'">
+        <div class="err" id="errDescripcion" th:if="${#fields.hasErrors('descripcion')}" th:errors="*{descripcion}">error</div>
+      </div>
+
+      <div class="actions">
+        <button type="submit" id="btnGuardar" class="btn btn-main">Guardar</button>
+        <a id="btnCancelar" class="btn btn-ghost" th:href="@{/transacciones}">Cancelar</a>
+      </div>
+    </form>
+  </main>
+</body>
+</html>

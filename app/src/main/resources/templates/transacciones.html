@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Transacciones - Mis Finanzas</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+  <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="nav">
+      <strong>Mis Finanzas</strong>
+      <a id="lnkPanel" th:href="@{/dashboard}">Panel</a>
+      <a id="lnkTransacciones" th:href="@{/transacciones}">Transacciones</a>
+    </div>
+    <form th:action="@{/logout}" method="post">
+      <button type="submit" id="btnLogout" class="btn-small">Cerrar sesi&oacute;n</button>
+    </form>
+  </header>
+
+  <main class="wrap">
+    <div class="head">
+      <h1 id="titulo">Transacciones</h1>
+      <a id="btnNueva" class="btn btn-main" th:href="@{/transacciones/nueva}">+ Nueva transacci&oacute;n</a>
+    </div>
+
+    <div id="msgOk" class="alert ok" th:if="${mensaje}" th:text="${mensaje}">Mensaje</div>
+    <div id="msgError" class="alert error" th:if="${mensajeError}" th:text="${mensajeError}">Error</div>
+
+    <section class="stats">
+      <div class="stat ing">
+        <div class="lbl">Ingresos</div>
+        <div class="val" id="totalIngresos" th:text="${#numbers.formatDecimal(totalIngresos, 1, 'COMMA', 2, 'POINT')}">0.00</div>
+      </div>
+      <div class="stat gas">
+        <div class="lbl">Gastos</div>
+        <div class="val" id="totalGastos" th:text="${#numbers.formatDecimal(totalGastos, 1, 'COMMA', 2, 'POINT')}">0.00</div>
+      </div>
+      <div class="stat">
+        <div class="lbl">Balance</div>
+        <div class="val" id="balance"
+             th:classappend="${balance.signum() < 0} ? 'neg' : 'pos'"
+             th:text="${#numbers.formatDecimal(balance, 1, 'COMMA', 2, 'POINT')}">0.00</div>
+      </div>
+    </section>
+
+    <div class="table-box">
+      <div id="sinDatos" class="empty" th:if="${#lists.isEmpty(transacciones)}">
+        Sin transacciones registradas todav&iacute;a.
+      </div>
+
+      <table id="tablaTransacciones" th:unless="${#lists.isEmpty(transacciones)}">
+        <thead>
+          <tr>
+            <th>Fecha</th>
+            <th>Descripci&oacute;n</th>
+            <th>Categor&iacute;a</th>
+            <th>Tipo</th>
+            <th class="num">Monto</th>
+            <th class="num">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="fila" th:each="t : ${transacciones}">
+            <td th:text="${#temporals.format(t.fecha, 'dd/MM/yyyy')}">01/01/2026</td>
+            <td class="desc" th:text="${t.descripcion}">Descripci&oacute;n</td>
+            <td th:text="${t.categoria.etiqueta}">Categor&iacute;a</td>
+            <td><span class="badge" th:classappend="${t.tipo.name() == 'INGRESO'} ? 'ingreso' : 'gasto'" th:text="${t.tipo.etiqueta}">Tipo</span></td>
+            <td class="num" th:text="${#numbers.formatDecimal(t.monto, 1, 'COMMA', 2, 'POINT')}">0.00</td>
+            <td class="num acciones">
+              <a class="btn-sm btn-edit btnEditar" th:id="'btnEditar-' + ${t.id}" th:href="@{/transacciones/{id}/editar(id=${t.id})}">Editar</a>
+              <form class="inline" method="post"
+                    th:action="@{/transacciones/{id}/eliminar(id=${t.id})}"
+                    onsubmit="return confirm('&iquest;Eliminar esta transacci&oacute;n?');">
+                <button type="submit" class="btn-sm btn-danger btnEliminar" th:id="'btnEliminar-' + ${t.id}">Eliminar</button>
+              </form>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+</body>
+</html>

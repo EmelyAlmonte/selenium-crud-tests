@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Iniciar sesi&oacute;n - Mis Finanzas</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="login-page">
+  <main class="split">
+
+    <section class="brand">
+      <div class="shape s1"></div>
+      <div class="shape s2"></div>
+      <div class="shape s3"></div>
+
+      <div class="brand-inner">
+        <div class="logo">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="6" width="20" height="14" rx="3"></rect>
+            <path d="M2 10h20"></path>
+            <circle cx="17" cy="15" r="1.5"></circle>
+          </svg>
+          <span>Mis Finanzas</span>
+        </div>
+
+        <h1>Tu dinero, <span class="accent">bajo control</span></h1>
+        <p class="lead">Registra tus ingresos y gastos y mira a d&oacute;nde se va cada peso, con el m&eacute;todo 50/30/20.</p>
+
+        <div class="rule-card">
+          <div class="rule-title">M&eacute;todo 50/30/20</div>
+
+          <div class="bar-row">
+            <span>Necesidades</span>
+            <div class="bar"><i class="b1" style="width:50%"></i></div>
+            <b>50%</b>
+          </div>
+          <div class="bar-row">
+            <span>Gustos</span>
+            <div class="bar"><i class="b2" style="width:30%"></i></div>
+            <b>30%</b>
+          </div>
+          <div class="bar-row">
+            <span>Ahorro</span>
+            <div class="bar"><i class="b3" style="width:20%"></i></div>
+            <b>20%</b>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <form class="card" th:action="@{/login}" method="post">
+        <div class="avatar">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+        </div>
+        <h2>Bienvenida de nuevo</h2>
+        <p class="sub">Inicia sesi&oacute;n para ver tus finanzas</p>
+
+        <div id="errorMsg" class="alert error" th:if="${param.error}">Usuario o contrase&ntilde;a inv&aacute;lidos</div>
+        <div id="logoutMsg" class="alert ok" th:if="${param.logout}">Sesi&oacute;n cerrada correctamente</div>
+
+        <label for="username">Usuario</label>
+        <div class="field">
+          <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          <input type="text" id="username" name="username" placeholder="Tu usuario" autocomplete="username">
+        </div>
+
+        <label for="password">Contrase&ntilde;a</label>
+        <div class="field">
+          <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          <input type="password" id="password" name="password" placeholder="Tu contrase&ntilde;a" autocomplete="current-password">
+          <button type="button" id="btnVer" class="eye" aria-label="Mostrar contrase&ntilde;a">Ver</button>
+        </div>
+
+        <button type="submit" id="btnLogin" class="btn-primary">Entrar</button>
+
+        <p class="foot">Mis Finanzas &middot; Proyecto de automatizaci&oacute;n con Selenium</p>
+      </form>
+    </section>
+
+  </main>
+
+  <script>
+    var btn = document.getElementById('btnVer');
+    var pass = document.getElementById('password');
+    btn.addEventListener('click', function () {
+      if (pass.type === 'password') {
+        pass.type = 'text';
+        btn.textContent = 'Ocultar';
+      } else {
+        pass.type = 'password';
+        btn.textContent = 'Ver';
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panel - Mis Finanzas</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+  <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="nav">
+      <strong>Mis Finanzas</strong>
+      <a id="lnkPanel" th:href="@{/dashboard}">Panel</a>
+      <a id="lnkTransacciones" th:href="@{/transacciones}">Transacciones</a>
+    </div>
+    <form th:action="@{/logout}" method="post">
+      <button type="submit" id="btnLogout" class="btn-small">Cerrar sesi&oacute;n</button>
+    </form>
+  </header>
+  <main class="wrap">
+    <h1 id="titulo">Panel principal</h1>
+    <p>Bienvenido, <span id="usuarioActual" th:text="${usuario}">usuario</span></p>
+    <a class="btn btn-main" th:href="@{/transacciones}">Ver mis transacciones</a>
+  </main>
+</body>
+</html>
